@@ -34,13 +34,16 @@ export default function App() {
         <Environment preset="dawn" background />
         <ambientLight intensity={0.3} />
         <directionalLight position={[5, 5, 5]} castShadow />
+        <axesHelper args={[5]} />
+        <gridHelper args={[10, 10]} />
+        <ambientLight />
 
         {/* Background Environment */}
         <EnvironmentModel />
 
-        <CameraMove view={view} controlsRef={controlsRef} />
+        <CameraMove view={view} controlsRef={controlsRef} animate={true} duration={1} />
 
-        <CarModel />
+        <CarModel onMarkerClick={(p) => handleViewChange({ position: p[1], target: p[0] })} />
 
         {/* Controls */}
         <OrbitControls
