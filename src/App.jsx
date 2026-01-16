@@ -34,8 +34,8 @@ export default function App() {
         <Environment preset="dawn" background />
         <ambientLight intensity={0.3} />
         <directionalLight position={[5, 5, 5]} castShadow />
-        <axesHelper args={[5]} />
-        <gridHelper args={[10, 10]} />
+        {/* <axesHelper args={[5]} />
+        <gridHelper args={[10, 10]} /> */}
         <ambientLight />
 
         {/* Background Environment */}
