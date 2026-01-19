@@ -13,6 +13,15 @@ export function CarModel({ onMarkerClick }) {
         const box = new THREE.Box3().setFromObject(ref.current)
         const yOffset = box.min.y
         ref.current.position.y -= yOffset
+
+        // Fix transparent windows
+        ref.current.traverse((child) => {
+            if (child.isMesh && child.material) {
+                if (child.material.transparent) {
+                    child.material.depthWrite = true
+                }
+            }
+        })
     }, [])
 
     // Marker position 
