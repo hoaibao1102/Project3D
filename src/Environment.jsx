@@ -1,3 +1,4 @@
+
 import { useGLTF, Clone } from '@react-three/drei'
 
 export function EnvironmentModel({ positions = [[0, -2, 0]], scale = 5 }) {

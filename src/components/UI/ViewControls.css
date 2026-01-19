@@ -1,0 +1,185 @@
+.view-controls {
+  position: fixed;
+  left: 20px;
+  top: 20px;
+  width: 280px;
+  max-height: calc(100vh - 40px);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(240, 240, 255, 0.95)
+  );
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  z-index: 1000;
+  animation: slideInLeft 0.3s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.controls-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.controls-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.controls-section {
+  padding: 15px;
+  border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+}
+
+.controls-section h4 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  color: #667eea;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.view-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.view-btn {
+  background: white;
+  border: 2px solid rgba(102, 126, 234, 0.2);
+  border-radius: 12px;
+  padding: 12px 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+}
+
+.view-btn:hover {
+  background: rgba(102, 126, 234, 0.1);
+  border-color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.view-btn.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.view-icon {
+  font-size: 24px;
+}
+
+.view-name {
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.rotate-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #4caf50, #8bc34a);
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.rotate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.rotate-btn.active {
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+}
+
+.rotate-icon {
+  font-size: 18px;
+}
+
+.controls-footer {
+  padding: 15px;
+  background: rgba(102, 126, 234, 0.05);
+}
+
+.instruction {
+  font-size: 11px;
+  color: #666;
+  text-align: center;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .view-controls {
+    width: 250px;
+    left: 10px;
+    top: 10px;
+    max-height: calc(100vh - 20px);
+  }
+
+  .view-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .controls-section {
+    padding: 12px;
+  }
+
+  .view-btn {
+    padding: 10px;
+  }
+}
+
+/* Scrollbar styling */
+.view-controls {
+  overflow-y: auto;
+}
+
+.view-controls::-webkit-scrollbar {
+  width: 6px;
+}
+
+.view-controls::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 10px;
+}
+
+.view-controls::-webkit-scrollbar-track {
+  background: rgba(102, 126, 234, 0.1);
+}
