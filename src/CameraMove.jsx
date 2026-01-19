@@ -14,12 +14,10 @@ export function CameraMove({
 }) {
   const { camera } = useThree();
   const animRef = useRef({
-    fromPos: [...camera.position.toArray()],
-    toPos: [...view.position],
-    fromTarget: controlsRef.current
-      ? [...controlsRef.current.target.toArray()]
-      : [0, 0, 0],
-    toTarget: [...view.target],
+    fromPos: [0, 0, 0],
+    toPos: [0, 0, 0],
+    fromTarget: [0, 0, 0],
+    toTarget: [0, 0, 0],
     time: 0,
     running: false,
   });
@@ -43,7 +41,7 @@ export function CameraMove({
       time: 0,
       running: true,
     };
-  }, [view]);
+  }, [view, animate, camera, controlsRef]);
 
   useFrame((_, delta) => {
     if (!controlsRef.current) return;
