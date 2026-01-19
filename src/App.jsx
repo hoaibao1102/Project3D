@@ -31,15 +31,15 @@ export default function App() {
     <>
       <Canvas shadows camera={{ position: [0, 4, 8], fov: 45 }} style={{ width: '100vw', height: '100vh', display: 'block' }}>
         {/* Lighting */}
-        <Environment preset="dawn" background />
+        <Environment preset="dawn" background backgroundBlurriness={0.2} />
         <ambientLight intensity={0.3} />
-        <directionalLight position={[5, 5, 5]} castShadow />
+        <directionalLight position={[5, 5, 5]} castShadow intensity={0.5} />
         {/* <axesHelper args={[5]} />
         <gridHelper args={[10, 10]} /> */}
         <ambientLight />
 
         {/* Background Environment */}
-        <EnvironmentModel />
+        <EnvironmentModel positions={[[0, -2, 0], [0, -2, 205], [0, -2, -205]]} scale={5} />
 
         <CameraMove view={view} controlsRef={controlsRef} animate={true} duration={1} />
 
